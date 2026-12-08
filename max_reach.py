@@ -7,7 +7,10 @@ def holds(c, eta):
 def max_reach(mta, T, N):
     clk = mta.clocks[0]
     h = 1.0 / N
-    c = max(k.const for es in mta.edges.values() for e in es for k in e.guard)
+    try:
+         c = max(k.const for es in mta.edges.values() for e in es for k in e.guard)
+    except:
+        c = 0
     K, M = c * N, T * N
     L = {l : i for i, l in enumerate(mta.locations)}
 
